@@ -745,8 +745,22 @@ main { position:relative; z-index:1; }
   transition:transform 1.2s var(--ease),filter 1.2s var(--ease);
 }
 #intro.open .env { transform:scale(1.035); }
+
+/* Secuencia física: primero gira la solapa; después emerge la tarjeta.
+   La solapa conserva su plano durante todo el giro y solo cambia de capa
+   cuando la rotación ya terminó. */
+.flap {
+  z-index:5;
+  transition:transform 1.15s cubic-bezier(.2,.75,.2,1),z-index 0s 1.2s;
+}
+#intro.open .flap {
+  transform:rotateX(180deg);
+  z-index:0;
+}
+.papel {
+  transition:transform 1.35s cubic-bezier(.2,.8,.2,1) 1.28s;
+}
 #intro.open .papel { transform:translateY(-66%) scale(1.08); }
-#intro.open .flap { transition:transform 1.05s cubic-bezier(.2,.75,.2,1),z-index 0s .55s; }
 #intro.go {
   opacity:0;
   visibility:hidden;
@@ -896,6 +910,102 @@ main { position:relative; z-index:1; }
 }
 @media (max-width:360px) {
   .papel em { width:92%;font-size:.9rem; }
+}
+
+
+
+/* AJUSTE DE LEGIBILIDAD Y FECHA EN MÓVILES */
+h2 {
+  color: #482333 !important;
+  -webkit-text-fill-color: #482333;
+  text-shadow: 0 1px 0 rgba(255,255,255,.45);
+}
+.kick {
+  color: #713044 !important;
+  font-weight: 700;
+}
+.dark h2 {
+  color: #FFF9F7 !important;
+  -webkit-text-fill-color: #FFF9F7;
+  text-shadow: 0 1px 8px rgba(25,8,16,.22);
+}
+.dc h3 {
+  color: #FFF9F7 !important;
+  -webkit-text-fill-color: #FFF9F7;
+}
+.fechag {
+  width: 100%;
+  overflow: visible;
+}
+.fechag b {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: clamp(5.4rem, 24vw, 9rem) !important;
+  line-height: .98 !important;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  color: #FFF8F6;
+  -webkit-text-fill-color: #FFF8F6;
+  background: none;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,.24));
+}
+@media (max-width: 600px) {
+  .fechag { margin: 1.15rem 0 1.35rem; padding-inline: .25rem; }
+  .fechag b { font-size: clamp(5.2rem, 23vw, 8rem) !important; }
+}
+@media (max-width: 360px) {
+  .fechag b { font-size: clamp(4.8rem, 22vw, 6.2rem) !important; }
+}
+
+
+
+/* CORRECCIÓN CUIDADOSA: capas, sobre y contraste de títulos */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* La trasera del sobre conserva proporciones y radios iguales en las cuatro esquinas. */
+.env .back {
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #985064, #603346);
+  box-shadow: inset 0 0 0 1px rgba(255, 239, 239, .16);
+}
+
+/* Títulos de secciones claras: tinta vino oscura, sin rellenos degradados pálidos. */
+main h2,
+main .card h2,
+main .sec:not(.dark) h2 {
+  color: #542A3A !important;
+  -webkit-text-fill-color: #542A3A !important;
+  background: none !important;
+  text-shadow: none;
+}
+
+/* En la franja oscura se mantiene el contraste claro original. */
+main .dark h2,
+main .dark .dc h3 {
+  color: #FFF8F5 !important;
+  -webkit-text-fill-color: #FFF8F5 !important;
+  background: none !important;
+  text-shadow: 0 1px 8px rgba(25, 8, 16, .22);
+}
+
+/* Rótulos pequeños sobre fondos claros. */
+main .kick {
+  color: #713044 !important;
+  -webkit-text-fill-color: #713044 !important;
+}
+
+/* Rótulos dentro de la franja oscura: rosa claro con contraste suficiente. */
+main .dark .kick {
+  color: #F7DCE2 !important;
+  -webkit-text-fill-color: #F7DCE2 !important;
 }
 
 </style>
@@ -1244,13 +1354,31 @@ const FX=(()=>{
 window.__stopInvitationFx = () => FX.stop();
 
 /* ---- Abrir el sobre ---- */
-$('#abrir').onclick=()=>{const it=$('#intro');it.classList.add('open');Mus.start();
- const r=$('#abrir').getBoundingClientRect();
- setTimeout(()=>FX.burst(r.left+r.width/2,r.top+r.height/2),420);
- setTimeout(()=>FX.burst(innerWidth/2,innerHeight*.43),1120);
- setTimeout(()=>FX.burst(innerWidth*.28,innerHeight*.34),1660);
- setTimeout(()=>FX.burst(innerWidth*.72,innerHeight*.34),1810);
- setTimeout(()=>{it.classList.add('go');document.body.classList.remove('locked');document.body.classList.add('ready');$('#mus').hidden=false},3200)};
+$('#abrir').onclick=()=>{
+ const it=$('#intro');
+ const sello=$('#abrir');
+ if(it.classList.contains('open')) return;
+ it.classList.add('open');
+ Mus.start();
+
+ /* 1) El sello se rompe con un destello breve. */
+ const r=sello.getBoundingClientRect();
+ setTimeout(()=>FX.burst(r.left+r.width/2,r.top+r.height/2),260);
+
+ /* 2) La solapa termina de girar antes de que cambie de plano.
+       3) Solo entonces la tarjeta comienza a salir del sobre. */
+ setTimeout(()=>FX.burst(innerWidth/2,innerHeight*.43),1320);
+ setTimeout(()=>FX.burst(innerWidth*.28,innerHeight*.34),1900);
+ setTimeout(()=>FX.burst(innerWidth*.72,innerHeight*.34),2100);
+
+ /* 4) La transición cinematográfica ocurre cuando la tarjeta ya emergió. */
+ setTimeout(()=>{
+   it.classList.add('go');
+   document.body.classList.remove('locked');
+   document.body.classList.add('ready');
+   $('#mus').hidden=false;
+ },3650);
+};
 
 /* ---- Calendario (día completo; la hora está por confirmar) ---- */
 (()=>{const T='XV años de '+D.nombre,L=/confirmar/i.test(D.lugarMisa)?'':D.lugarMisa,det='Estás invitado a celebrar los quince años de '+D.nombre+'.',
