@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>XV Años · Victoria</title>
 <meta property="og:title" content="Estás invitado a los XV años de Victoria">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');setTimeout(()=>{if(!document.documentElement.dataset.invitationReady){document.documentElement.classList.remove('js');document.body?.classList.remove('locked');document.querySelector('main')?.removeAttribute('inert');document.getElementById('intro')?.setAttribute('hidden','')}},6000)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -1008,6 +1008,29 @@ main .dark .kick {
   -webkit-text-fill-color: #F7DCE2 !important;
 }
 
+
+/* VICTORIA — refinamiento de geometría, movimiento y accesibilidad */
+#intro[hidden], [hidden]{display:none!important}
+html:not(.js) #intro{display:none}html:not(.js) body.locked{height:auto;overflow:visible}
+.n15{display:block;width:100%;margin-inline:auto;text-align:center;font-style:normal;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.035em;text-indent:-.035em;line-height:1.03;font-size:clamp(5.8rem,27vw,8.8rem)}
+.fechag b{font-style:normal;font-variant-numeric:lining-nums tabular-nums;text-indent:-.045em}
+.sello{margin:0;left:50%;top:58%;translate:-50% -50%;width:clamp(52px,17vw,76px);height:clamp(52px,17vw,76px);box-shadow:0 8px 18px #542a3a55,inset 0 2px 3px #fff6,inset 0 -4px 7px #542a3a55}
+.env{min-width:0;width:min(88vw,470px,max(145px,calc((100dvh - 185px)*1.48)));perspective:1200px;isolation:isolate;animation:none;filter:none;box-shadow:0 24px 48px #542a3a26;border-radius:12px}
+.env .back{border-radius:12px}.po{border-radius:0 0 12px 12px}.flap{transition:transform 1s cubic-bezier(.32,.05,.22,1),z-index 0s .52s}.flap .o{background:linear-gradient(165deg,#fff0ed,#e3b9c3);filter:drop-shadow(0 2px 1px #75405255)}
+#intro.open .flap{transform:rotateX(180deg);z-index:0}.papel{padding:10px;transition:transform 1.15s cubic-bezier(.18,.75,.25,1) 1.02s;box-shadow:0 4px 18px #542a3a26;outline-offset:-6px}
+#intro.open .papel{transform:translateY(-70%) scale(1.035)}
+#intro.open .sello{transform:translateY(12px) rotate(18deg) scale(.75);opacity:0;filter:none;transition:transform .45s,opacity .4s}
+#intro.open .env{transform:translateY(12%) scale(1.02)}
+#intro .stage{animation:entry .8s var(--ease) both}#intro.open .stage{animation:none}
+@keyframes entry{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#intro.go .stage{transform:translateY(-3%) scale(1.08);filter:none;opacity:0;transition:transform .75s ease,opacity .75s ease}
+#intro.go{transition:opacity .8s ease,visibility 0s .8s}
+.papel b{font-size:clamp(1.8rem,10vw,3.5rem)}.papel em{font-size:clamp(.75rem,3.5vw,1.1rem)}
+#fx{z-index:49;opacity:.55}body.locked #fx{z-index:51;opacity:.8}
+.cuenta b{font-variant-numeric:tabular-nums}.cuenta span{letter-spacing:.06em}.paso button:disabled{opacity:.4;cursor:default;transform:none}
+.js .rv:focus-within,.js .reveal-band:focus-within{opacity:1;transform:none;filter:none}
+@media(max-height:480px){.stage{padding:0}.in-top{margin-bottom:.4rem}.hint{margin-top:.4rem}.hint i{display:none}.papel b{font-size:clamp(1.4rem,7vh,2.4rem)}.papel em{font-size:.72rem;margin-top:.15rem}.sello{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){#intro.open .env,#intro.open .papel,#intro.go .stage{transform:none!important}#fx,#bk{display:none}*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body class="locked">
@@ -1016,7 +1039,7 @@ main .dark .kick {
 <canvas id="fx" class="cv" aria-hidden="true"></canvas>
 <div id="bar"></div>
 
-<div id="intro" role="dialog" aria-label="Invitación">
+<div id="intro" role="dialog" aria-modal="true" aria-label="Invitación">
  <svg class="ifc a" viewBox="0 0 400 400" aria-hidden="true"><use href="#cl"/></svg>
  <svg class="ifc b" viewBox="0 0 400 400" aria-hidden="true"><use href="#cl"/></svg>
  <div class="stage">
@@ -1038,7 +1061,7 @@ main .dark .kick {
 </button>
 <button class="float-control" id="top" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7"/><path d="M12 7v13"/></svg></button>
 
-<main>
+<main id="invitation">
 <header class="hero">
  <div class="hh hr" style="--d:.2s">
   <div class="arco">
@@ -1086,8 +1109,8 @@ main .dark .kick {
  <div class="card rv"><h2>Regalos</h2><div class="orn"></div><p>Lo más importante es que estés conmigo. Si deseas tener un detalle, una lluvia de sobres será recibida con mucho cariño.</p><div id="reg"></div></div>
  <div class="card rv"><h2>Unas palabras</h2><p>Déjame un mensajito. Me encantará guardar tus palabras.</p>
   <form id="fd">
-   <label>Tu nombre<input id="dn" required autocomplete="name"></label>
-   <label>Tu mensaje<textarea id="dm" required placeholder="Con cariño para Victoria…"></textarea></label>
+   <label>Tu nombre<input id="dn" maxlength="100" required autocomplete="name"></label>
+   <label>Tu mensaje<textarea id="dm" maxlength="1500" required placeholder="Con cariño para Victoria…"></textarea></label>
    <button class="btn" type="submit" style="justify-self:center">Enviar mi mensaje</button>
   </form></div>
 </div></section>
@@ -1099,13 +1122,13 @@ main .dark .kick {
   <h2>¿Me acompañas?</h2>
   <span class="limite">Confirma antes del <span data-t="limite"></span></span>
   <form id="fr">
-   <label>Nombre completo<input id="rn" required autocomplete="name"></label>
+   <label>Nombre completo<input id="rn" maxlength="100" required autocomplete="name"></label>
    <div><label id="la">¿Asistirás?</label>
     <div class="chips" role="group" aria-labelledby="la"><button type="button" class="chip" data-v="sí" aria-pressed="true">Sí, ahí estaré</button><button type="button" class="chip" data-v="no" aria-pressed="false">No podré asistir</button></div></div>
    <div id="extra">
     <label id="lp">Personas que asisten (contándote a ti)</label>
     <div class="paso" role="group" aria-labelledby="lp"><button type="button" id="menos" aria-label="Menos">−</button><output id="np">1</output><button type="button" id="mas" aria-label="Más">+</button></div>
-    <label style="display:block;margin-top:.9rem">Nombres de tus acompañantes<input id="ra" placeholder="Opcional"></label>
+    <label style="display:block;margin-top:.9rem">Nombres de tus acompañantes<input id="ra" maxlength="300" placeholder="Opcional"></label>
    </div>
    <button class="btn" type="submit" style="justify-self:center">Confirmar por WhatsApp</button>
   </form>
@@ -1196,12 +1219,14 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
 
 /* El centrado se resuelve con layout CSS; no se aplican desplazamientos por canvas. */
 
-const wa=t=>window.open(`https://wa.me/${D.whatsapp}?text=${encodeURIComponent(t)}`,'_blank');
+const wa=t=>{const url=`https://wa.me/${D.whatsapp}?text=${encodeURIComponent(t)}`;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.click()};
+$$('input[required],textarea[required]').forEach(e=>{e.addEventListener('input',()=>e.setCustomValidity(''));e.addEventListener('blur',()=>e.setCustomValidity(e.value.trim()?'':'Escribe un texto válido.'))});
+$$('form').forEach(f=>f.addEventListener('submit',e=>{for(const x of f.querySelectorAll('[required]')){if(!x.value.trim()){e.preventDefault();e.stopImmediatePropagation();x.setCustomValidity('Escribe un texto válido.');x.reportValidity();break}}},true));
 $('#fd').onsubmit=e=>{e.preventDefault();wa(`💌 Mensaje para ${D.nombre}\n\n“${$('#dm').value.trim()}”\n\n— ${$('#dn').value.trim()}`)};
 let asiste='sí',n=1;
 $$('.chip').forEach(c=>c.onclick=()=>{asiste=c.dataset.v;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$('#extra').style.display=asiste==='sí'?'':'none'});
-$('#mas').onclick=()=>$('#np').textContent=n=Math.min(8,n+1);
-$('#menos').onclick=()=>$('#np').textContent=n=Math.max(1,n-1);
+function guests(){ $('#np').textContent=n;$('#menos').disabled=n<=1;$('#mas').disabled=n>=8; }
+$('#mas').onclick=()=>{n=Math.min(8,n+1);guests()};$('#menos').onclick=()=>{n=Math.max(1,n-1);guests()};guests();
 $('#fr').onsubmit=e=>{e.preventDefault();
  let t=`🌹 Confirmación XV años de ${D.nombre}\n\nNombre: ${$('#rn').value.trim()}\nAsistencia: ${asiste==='sí'?'Sí asistiré':'No podré asistir'}`;
  if(asiste==='sí'){t+=`\nPersonas: ${n}`;if($('#ra').value.trim())t+=`\nAcompañantes: ${$('#ra').value.trim()}`}wa(t)};
@@ -1266,12 +1291,12 @@ function updateCountdown() {
   });
 }
 updateCountdown();
-countdownTimer = setInterval(updateCountdown, 1000);
+if(!countdownFinished) countdownTimer = setInterval(updateCountdown, 1000);
 
 /* ---- Scroll: revelado, progreso, parallax ---- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.classList.contains('reveal-band')?'visible':'in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -8% 0px'});
-$$('.rv,.reveal-band').forEach(e=>io.observe(e));
-addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=(m>0?scrollY/m*100:0)+'%';$('#top').classList.toggle('show',scrollY>520);$('#go').classList.toggle('hide',scrollY>60);$$('[data-p]').forEach(e=>{const r=e.getBoundingClientRect();e.style.translate='0 '+((r.top+r.height/2-innerHeight/2)*e.dataset.p).toFixed(1)+'px'})},{passive:true});
+const io=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.classList.contains('reveal-band')?'visible':'in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -8% 0px'}):null;
+$$('.rv,.reveal-band').forEach(e=>io?io.observe(e):e.classList.add('in','visible'));
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=(m>0?scrollY/m*100:0)+'%';$('#top').classList.toggle('show',scrollY>520);$('#go').classList.toggle('hide',scrollY>60);},{passive:true});
 $('#top').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 $('#go').onclick=()=>$('.s1').scrollIntoView({behavior:reduce?'auto':'smooth'});
 
@@ -1281,14 +1306,14 @@ const Mus=(()=>{let c,out,master,on=false,timer,next=0,step=0,au=null,fadeTimer=
  const ML=[[78,0,81,0,78,0],[76,0,80,0,76,0],[74,0,78,0,74,0],[73,0,78,0,73,0],[71,0,74,0,71,0],[69,0,74,0,69,0],[71,0,74,0,71,0],[73,0,76,0,73,0]];
  const f=m=>440*Math.pow(2,(m-69)/12);
  function nota(m,t,d,v){const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain();o.frequency.value=f(m);o2.frequency.value=f(m)*2;o2.type='triangle';g2.gain.value=.25;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(out);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
- function plan(){while(next<c.currentTime+.8){const bar=Math.floor(step/6)%8,s=step%6,ch=CH[bar];nota(ch[AR[s]],next,1.1,.07);if(s===0)nota(BS[bar],next,1.8,.12);const m=ML[bar][s];if(m)nota(m,next,1.6,.13);next+=.3;step++}}
+ function plan(){if(next<c.currentTime-.1)next=c.currentTime+.05;while(next<c.currentTime+.8){const bar=Math.floor(step/6)%8,s=step%6,ch=CH[bar];nota(ch[AR[s]],next,1.1,.07);if(s===0)nota(BS[bar],next,1.8,.12);const m=ML[bar][s];if(m)nota(m,next,1.6,.13);next+=.3;step++}}
  function ui(){const b=$('#mus');b.classList.toggle('on',on);b.classList.toggle('off',!on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Pausar música':'Reanudar música')}
  function fadeAudio(to,done){clearInterval(fadeTimer);const from=au?au.volume:0;let k=0;fadeTimer=setInterval(()=>{k++;if(au)au.volume=Math.max(0,Math.min(1,from+(to-from)*k/12));if(k>=12){clearInterval(fadeTimer);if(done)done()}},28)}
  function start(){if(on)return;clearInterval(fadeTimer);
-  if(D.musica&&!au){au=new Audio(D.musica);au.loop=true;au.volume=0;au.onerror=()=>{au=null;D.musica='';start()}}
+  if(D.musica&&!au){au=new Audio(D.musica);au.loop=true;au.volume=0;au.onerror=()=>{au=null;D.musica='';on=false;ui();start()}}
   if(au){au.play().then(()=>{on=true;ui();fadeAudio(.5)}).catch(()=>{});return}
   try{if(!c){c=new (window.AudioContext||window.webkitAudioContext)();master=c.createGain();master.gain.value=0;master.connect(c.destination);out=c.createGain();out.connect(master);const dl=c.createDelay();dl.delayTime.value=.38;const fb=c.createGain();fb.gain.value=.1;out.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(master);next=c.currentTime+.1}
-   c.resume();master.gain.cancelScheduledValues(c.currentTime);master.gain.setTargetAtTime(.5,c.currentTime,.22);clearInterval(timer);timer=setInterval(plan,120);on=true;ui()}catch(e){}}
+   c.resume().catch(()=>{on=false;ui();clearInterval(timer)});next=c.currentTime+.05;master.gain.cancelScheduledValues(c.currentTime);master.gain.setTargetAtTime(.5,c.currentTime,.22);clearInterval(timer);timer=setInterval(plan,120);on=true;ui()}catch(e){}}
  function stop(){on=false;ui();clearInterval(timer);
   if(au){fadeAudio(0,()=>au.pause());return}
   if(c&&master){master.gain.cancelScheduledValues(c.currentTime);master.gain.setTargetAtTime(0,c.currentTime,.16);setTimeout(()=>{if(!on)c.suspend()},520)}}
@@ -1297,7 +1322,8 @@ const Mus=(()=>{let c,out,master,on=false,timer,next=0,step=0,au=null,fadeTimer=
 
 /* ---- Efectos: bokeh, flores, brillos, pétalos, mariposas ---- */
 const FX=(()=>{
- const dpr=Math.min(devicePixelRatio||1,2),cb=$('#bk'),cf=$('#fx'),xb=cb.getContext('2d'),xf=cf.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),mo=reduce?0:1,pick=a=>a[Math.floor(R(0,a.length))];
+ const dpr=Math.min(devicePixelRatio||1,1.5),cb=$('#bk'),cf=$('#fx'),xb=cb.getContext('2d'),xf=cf.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),mo=reduce?0:1,pick=a=>a[Math.floor(R(0,a.length))];
+ if(!xb||!xf||reduce)return{burst(){},stop(){}};
  let W,H;function rs(){W=innerWidth;H=innerHeight;[cb,cf].forEach(c=>{c.width=W*dpr;c.height=H*dpr});xb.setTransform(dpr,0,0,dpr,0,0);xf.setTransform(dpr,0,0,dpr,0,0)}
  rs();addEventListener('resize',rs);
  const star=(c,x,y,s)=>{c.beginPath();c.moveTo(x,y-s);c.quadraticCurveTo(x,y,x+s,y);c.quadraticCurveTo(x,y,x,y+s);c.quadraticCurveTo(x,y,x-s,y);c.quadraticCurveTo(x,y,x,y-s);c.fill()};
@@ -1311,17 +1337,17 @@ const FX=(()=>{
  const SP=[{a:'#F8C9D6',b:'#C9456B'},{a:'#FBE3D6',b:'#D98C8C'},{a:'#E5D7EE',b:'#A47BB5'},{a:'#FFE0E8',b:'#E27A98'}];
  const GP=[0,1.7,3.3,5],bf=Array.from({length:5},(_,i)=>({x:R(0,innerWidth),y:R(0,innerHeight),th:R(0,6.28),g:i%4,sz:R(15,26),t:R(0,50),w:R(9,13),sp:R(40,70),s:SP[i%4],p1:R(0,6),p2:R(0,6)}));
  let lt=0,ly=0,lastTrail=0,running=true,rafId=0;
- const move=(x,y)=>{const pm=performance.now();if(pm-lastTrail>35&&mo){lastTrail=pm;for(let i=0;i<1;i++)part.push({x,y,vx:R(-30,30),vy:R(-40,10),l:R(.6,1.1),s:R(2,5),c:pick(GC),g:40})}};
+ const move=(x,y)=>{const pm=performance.now();if(pm-lastTrail>70&&mo&&part.length<80){lastTrail=pm;for(let i=0;i<1;i++)part.push({x,y,vx:R(-30,30),vy:R(-40,10),l:R(.6,1.1),s:R(2,5),c:pick(GC),g:40})}};
  addEventListener('pointermove',e=>move(e.clientX,e.clientY),{passive:true});
  addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY)},{passive:true});
- function burst(x,y){for(let i=0;i<54;i++){const a=R(0,6.28),v=R(80,360);part.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,l:R(.9,1.8),s:R(2,6),c:pick(GC),g:140})}}
+ function burst(x,y){if(!running||document.hidden)return;for(let i=0;i<24;i++){const a=R(0,6.28),v=R(80,360);part.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,l:R(.9,1.8),s:R(2,6),c:pick(GC),g:140})}}
  function wing(b,side,upper){const xc=xf;xc.save();xc.scale(side*b.flap,1);
   const ww=b.sz*(upper?.54:.39),hh=b.sz*(upper?.56:.43),y=upper?-b.sz*.06:b.sz*.12,gr=xc.createLinearGradient(0,y-hh,ww,y+hh);gr.addColorStop(0,b.s.a);gr.addColorStop(1,b.s.b);
   xc.beginPath();
   if(upper){xc.moveTo(0,y);xc.bezierCurveTo(-ww*.08,y-hh*.82,ww*.5,y-hh*1.18,ww,y-hh*.48);xc.bezierCurveTo(ww*1.04,y-hh*.05,ww*.48,y+hh*.12,0,y+b.sz*.08)}
   else{xc.moveTo(0,y);xc.bezierCurveTo(ww*.32,y+hh*.05,ww*1.05,y+hh*.35,ww*.72,y+hh);xc.bezierCurveTo(ww*.35,y+hh*1.12,ww*.06,y+hh*.58,0,y+b.sz*.1)}
   xc.closePath();xc.fillStyle=gr;xc.fill();xc.strokeStyle='rgba(142,43,76,.26)';xc.lineWidth=1;xc.stroke();xc.restore()}
- function loop(ts){if(!running)return;rafId=requestAnimationFrame(loop);const t=ts/1000,dt=Math.min(.05,t-lt)*mo;lt=t;
+ function loop(ts){if(!running)return;rafId=requestAnimationFrame(loop);const t=ts/1000;if(document.hidden){lt=t;return}if(t-lt<.030)return;const dt=Math.min(.05,t-lt)*mo;lt=t;
   const boost=Math.min(1.6,Math.abs(scrollY-ly)/18);ly=scrollY;
   xb.clearRect(0,0,W,H);xf.clearRect(0,0,W,H);
   bok.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-.2)b.y=1.2;if(b.x<-.2)b.x=1.2;if(b.x>1.2)b.x=-.2;
@@ -1354,38 +1380,29 @@ const FX=(()=>{
 window.__stopInvitationFx = () => FX.stop();
 
 /* ---- Abrir el sobre ---- */
-$('#abrir').onclick=()=>{
- const it=$('#intro');
- const sello=$('#abrir');
- if(it.classList.contains('open')) return;
- it.classList.add('open');
- Mus.start();
-
- /* 1) El sello se rompe con un destello breve. */
- const r=sello.getBoundingClientRect();
- setTimeout(()=>FX.burst(r.left+r.width/2,r.top+r.height/2),260);
-
- /* 2) La solapa termina de girar antes de que cambie de plano.
-       3) Solo entonces la tarjeta comienza a salir del sobre. */
- setTimeout(()=>FX.burst(innerWidth/2,innerHeight*.43),1320);
- setTimeout(()=>FX.burst(innerWidth*.28,innerHeight*.34),1900);
- setTimeout(()=>FX.burst(innerWidth*.72,innerHeight*.34),2100);
-
- /* 4) La transición cinematográfica ocurre cuando la tarjeta ya emergió. */
- setTimeout(()=>{
-   it.classList.add('go');
-   document.body.classList.remove('locked');
-   document.body.classList.add('ready');
-   $('#mus').hidden=false;
- },3650);
-};
+const intro=$('#intro'), seal=$('#abrir'), invitation=$('#invitation');
+invitation.inert=true;seal.focus({preventScroll:true});
+function openInvitation(){
+ if(intro.classList.contains('open'))return;
+ intro.classList.add('open');seal.disabled=true;
+ try{Mus.start()}catch(e){}
+ const r=seal.getBoundingClientRect();FX.burst(r.left+r.width/2,r.top+r.height/2);
+ const reveal=()=>{intro.classList.add('go');document.body.classList.remove('locked');document.body.classList.add('ready');invitation.inert=false;$('#mus').hidden=false;setTimeout(()=>{intro.hidden=true;const h=$('.nombre');h.tabIndex=-1;h.focus({preventScroll:true})},reduce?0:820)};
+ if(reduce){reveal();return}
+ setTimeout(()=>FX.burst(innerWidth/2,innerHeight*.38),1100);
+ setTimeout(reveal,2500);
+}
+seal.addEventListener('click',openInvitation);
+intro.addEventListener('keydown',e=>{if(e.key==='Escape')openInvitation();if(e.key==='Tab'){e.preventDefault();seal.focus()}});
+if(countdownFinished)FX.stop();
+document.documentElement.dataset.invitationReady='true';
 
 /* ---- Calendario (día completo; la hora está por confirmar) ---- */
 (()=>{const T='XV años de '+D.nombre,L=/confirmar/i.test(D.lugarMisa)?'':D.lugarMisa,det='Estás invitado a celebrar los quince años de '+D.nombre+'.',
  a=D.fechaISO.slice(0,10).replace(/-/g,''),[y,m,d]=D.fechaISO.slice(0,10).split('-').map(Number),b=new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10).replace(/-/g,''),e=encodeURIComponent,x=t=>t.replace(/[,;]/g,'\\$&');
  $('#gcal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${e(T)}&dates=${a}/${b}&details=${e(det)}&location=${e(L)}`;
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitacion XV//ES','BEGIN:VEVENT','UID:xv-'+a+'@invitacion','DTSTAMP:20260101T000000Z','DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+b,'SUMMARY:'+x(T),'DESCRIPTION:'+x(det),'LOCATION:'+x(L),'END:VEVENT','END:VCALENDAR'].join('\r\n');
- $('#ical').href='data:text/calendar;charset=utf-8,'+e(ics)})();
+ $('#ical').href=URL.createObjectURL(new Blob([ics+'\r\n'],{type:'text/calendar;charset=utf-8'}))})();
 
 
 
